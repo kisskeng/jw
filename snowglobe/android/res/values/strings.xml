@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Christmas Snow Globe</string>
+    <string name="description">Tap the globe to shake it. Double-tap for new colours and the sleigh.</string>
+    <string name="set">Set as wallpaper</string>
+    <string name="next">Change colours</string>
+    <string name="hint">Tap the globe: snow swirls  •  Tap a tree: lights dance  •  Slide: stardust  •  Double-tap: new colours and the sleigh</string>
+    <string name="no_picker">This system has no live wallpaper screen. Open the car\'s wallpaper settings and look under live wallpapers.</string>
+</resources>

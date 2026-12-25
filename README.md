@@ -20,3 +20,6 @@ The photo, rendered clips, thumbnail and APK are **not** in this repository beca
 
 `android/res/drawable-nodpi/` needs `icon.png` and `thumb.jpg`. Keep the same keystore between
 versions, otherwise the old app must be uninstalled first.
+
+## Second wallpaper
+`snowglobe/` holds a touch-reactive snow globe wallpaper. See its README.

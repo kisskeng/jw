@@ -9,3 +9,6 @@
 *.jpg
 *.png
 __pycache__/
+/snowglobe/android/assets/
+/snowglobe/android/res/drawable-nodpi/
+*.webp
