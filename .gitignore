@@ -1,0 +1,11 @@
+# This repository is public. Never commit the family photo or anything made from it.
+/dist/
+/android/assets/
+/android/res/drawable-nodpi/
+*.apk
+*.mp4
+*.jks
+*.keystore
+*.jpg
+*.png
+__pycache__/

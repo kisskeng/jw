@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Family Christmas Wallpaper</string>
+    <string name="description">Double-tap to change costumes</string>
+    <string name="set">Set as wallpaper</string>
+    <string name="next">Change costume</string>
+    <string name="hint">On the home screen, double-tap an empty area to change costumes. They also change by themselves about every 30 seconds.</string>
+    <string name="no_picker">This system has no live wallpaper screen. Open the car\'s wallpaper settings and look under live wallpapers.</string>
+</resources>
