@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Thai Pop-Up</string>
+    <string name="description">Four Thai paper scenes. The light follows the clock. Tap the children, double-tap to turn the page.</string>
+    <string name="set">Set as wallpaper</string>
+    <string name="next">Next scene</string>
+    <string name="speed_off">Car speed: off</string>
+    <string name="speed_on">Car speed: on</string>
+    <string name="speed_denied">Location was not allowed, so the wallpaper cannot see the speed. Everything else works.</string>
+    <string name="hint">Tap a child: hop  •  Tap the garland: swing  •  Slide the sky: move the sun  •  Double-tap: next scene</string>
+    <string name="no_picker">This system has no live wallpaper screen. Open the car\'s wallpaper settings and look under live wallpapers.</string>
+</resources>

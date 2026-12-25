@@ -23,3 +23,6 @@ versions, otherwise the old app must be uninstalled first.
 
 ## Second wallpaper
 `snowglobe/` holds a touch-reactive snow globe wallpaper. See its README.
+
+## Third wallpaper
+`thaipop/` holds a Thai pop-up book that follows the time, light and speed. See its README.

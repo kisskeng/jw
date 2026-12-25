@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ป๊อปอัปไทย</string>
+    <string name="description">ฉากกระดาษไทย 4 ฉาก แสงเปลี่ยนตามเวลาจริง แตะเด็กให้กระโดด แตะสองครั้งเพื่อเปลี่ยนฉาก</string>
+    <string name="set">ตั้งเป็นวอลเปเปอร์</string>
+    <string name="next">เปลี่ยนฉาก</string>
+    <string name="speed_off">ความเร็วรถ: ปิด</string>
+    <string name="speed_on">ความเร็วรถ: เปิด</string>
+    <string name="speed_denied">ไม่ได้อนุญาตตำแหน่ง วอลเปเปอร์จึงไม่รู้ความเร็วรถ ส่วนอื่นใช้ได้ตามปกติ</string>
+    <string name="hint">แตะเด็ก: กระโดด  •  แตะพวงมาลัย: แกว่ง  •  ลากบนท้องฟ้า: เลื่อนดวงอาทิตย์  •  แตะสองครั้ง: เปลี่ยนฉาก</string>
+    <string name="no_picker">ระบบนี้ไม่มีหน้าตั้งวอลเปเปอร์เคลื่อนไหว ให้เปิดหน้าตั้งค่าวอลเปเปอร์ของรถ แล้วดูในหมวดวอลเปเปอร์เคลื่อนไหว</string>
+</resources>
