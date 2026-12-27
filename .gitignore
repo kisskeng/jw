@@ -14,3 +14,5 @@ __pycache__/
 *.webp
 /thaipop/android/assets/
 /thaipop/android/res/drawable-nodpi/
+/arena/android/assets/
+/arena/android/res/drawable-nodpi/

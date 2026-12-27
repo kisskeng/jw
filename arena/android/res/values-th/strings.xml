@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">อารีนาทอง</string>
+    <string name="description">อารีนาบล็อก 3 มิติ กับหุ่นการ์ตูนและปืนแสงคริสตัล แตะเพื่อยิงแสง แตะสองครั้งเพื่อเปลี่ยนฉาก</string>
+    <string name="set">ตั้งเป็นวอลเปเปอร์</string>
+    <string name="next">ฉากถัดไป</string>
+    <string name="status_on">✓ ใช้เป็นวอลเปเปอร์อยู่ตอนนี้</string>
+    <string name="status_off">ยังไม่ได้ตั้ง แตะ “ตั้งเป็นวอลเปเปอร์”</string>
+    <string name="hint">แตะหุ่นหรือเป้า: ยิง  •  โดนติดกัน 5 ครั้ง: ฉลอง  •  เลื่อนนิ้ว: มองรอบ ๆ  •  แตะสองครั้ง: ฉากถัดไป</string>
+    <string name="no_picker">เครื่องนี้ไม่มีหน้าตั้งวอลเปเปอร์เคลื่อนไหว กรุณาเปิดการตั้งค่าวอลเปเปอร์ของรถ แล้วดูที่วอลเปเปอร์เคลื่อนไหว</string>
+</resources>

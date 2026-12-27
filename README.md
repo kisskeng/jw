@@ -26,3 +26,6 @@ versions, otherwise the old app must be uninstalled first.
 
 ## Third wallpaper
 `thaipop/` holds a Thai pop-up book that follows the time, light and speed. See its README.
+
+## Fourth wallpaper
+`arena/` holds a 3D block arena with cartoon bots and a crystal blaster. See its README.

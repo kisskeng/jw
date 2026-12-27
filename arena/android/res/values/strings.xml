@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Golden Arena</string>
+    <string name="description">A 3D block arena with cartoon bots and a crystal blaster. Tap to shoot light, double-tap for the next look.</string>
+    <string name="set">Set as wallpaper</string>
+    <string name="next">Next look</string>
+    <string name="status_on">✓ This is your wallpaper now.</string>
+    <string name="status_off">Not set yet. Tap “Set as wallpaper”.</string>
+    <string name="hint">Tap a bot or a target: shoot  •  5 hits in a row: party  •  Slide: look around  •  Double-tap: next look</string>
+    <string name="no_picker">This system has no live wallpaper screen. Open the car\'s wallpaper settings and look under live wallpapers.</string>
+</resources>
