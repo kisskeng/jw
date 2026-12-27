@@ -1,0 +1,12 @@
+@import url(../assets/base.css);
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+@page{margin:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 22px/1.5 var(--f);color:var(--ink);background:var(--ink)}
+ul{list-style:none}img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,b{font-weight:600}
+.f{background:var(--ink);padding:14px;display:grid;gap:14px}
+.p{background:var(--wall);overflow:hidden;position:relative}
+.l{background:var(--lilac)}.d{background:var(--duvet);color:#fff}
+.thin{font-weight:300;line-height:1;letter-spacing:-.02em}
+.soft{color:var(--soft)}

@@ -1,0 +1,5 @@
+@font-face{font-family:Anuphan;src:url(anuphan-thai-wght-normal.woff2) format("woff2");font-weight:100 700;font-display:swap;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Anuphan;src:url(anuphan-latin-wght-normal.woff2) format("woff2");font-weight:100 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--wall:#fcfbfc;--ink:#17141a;--soft:#5b5663;--lilac:#e4e0ea;--duvet:#565066;--oak:#cda474;--rust:#a94c0a;--f:Anuphan,"IBM Plex Sans Thai","Noto Sans Thai",Loma,sans-serif}
+.plan-label{position:absolute;left:0;top:0;font:600 14px/1 var(--f);color:var(--ink);background:rgba(252,251,252,.92);border:0;border-radius:3px;padding:7px 10px;white-space:nowrap;cursor:pointer}
+.plan-label[aria-pressed=true]{background:var(--rust);color:#fff}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เครื่องมือทำโปสเตอร์ขายคอนโด</title>
+<meta name="claude:search" content="เครื่องมือแก้โปสเตอร์ขายคอนโด Aspire อโศก-รัชดา เปลี่ยนราคา ข้อความ รูป สี และขนาดได้เอง แล้วบันทึกเป็นรูปหรือแคปหน้าจอ A poster editor for a condo listing: change price, text, photos, colours and size, then save as an image.">
+<style>
+/*FONTS*/
+:root{color-scheme:light;--wall:#fcfbfc;--ink:#17141a;--soft:#5b5663;--lilac:#e4e0ea;--line:#cbc4d3;--duvet:#565066;--rust:#a94c0a;--f:Anuphan,"IBM Plex Sans Thai","Noto Sans Thai",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--lilac);color:var(--ink);font:400 16px/1.55 var(--f)}
+h1,h2,p,fieldset{margin:0;padding:0;border:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:minmax(340px,400px) 1fr;min-height:100vh}
+.panel{background:var(--wall);padding:26px 24px 40px;display:grid;gap:30px;align-content:start}
+.panel h1{font-size:25px;font-weight:600;line-height:1.3}
+.panel h2{font-size:18px;font-weight:600;margin-bottom:10px}
+label,.lb{display:block;font-size:15px;color:var(--soft);margin:12px 0 4px}
+input[type=text],textarea,select{width:100%;background:#fff;border:1px solid var(--line);border-radius:3px;padding:9px 11px;font-size:16px}
+textarea{resize:vertical;line-height:1.5;display:block}
+#price{font-size:38px;font-weight:300;padding:6px 12px;line-height:1.25}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+.seg+.seg{margin-top:10px}
+.seg button{background:#fff;border:0;border-left:1px solid var(--ink);padding:10px 4px;cursor:pointer;font-size:15px}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{border:1px solid var(--ink);background:#fff;border-radius:3px;padding:11px 18px;cursor:pointer;font-weight:600}
+.btn.main{background:var(--rust);border-color:var(--rust);color:#fff}
+.btn.txt{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px;font-weight:400}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.seg :focus-visible,.pics :focus-visible{outline-offset:-3px}
+.chk{display:flex;gap:10px;align-items:center;margin:0;padding:7px 0;color:var(--ink);font-size:16px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+.pics{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.pics button{padding:0;border:0;aspect-ratio:1;background:#ddd center/cover;cursor:pointer;position:relative}
+.pics button[aria-pressed=true]{box-shadow:0 0 0 3px var(--wall),0 0 0 6px var(--rust)}
+.up{display:inline-block;margin:12px 0 0;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.up:focus-within{outline:3px solid var(--rust);outline-offset:3px}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sw button{height:42px;border:1px solid var(--line);border-radius:3px;cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--wall),0 0 0 5px var(--rust)}
+input[type=color]{width:100%;height:42px;padding:3px;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px;margin:0}
+.hint{font-size:15px;color:var(--soft)}
+.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-rows:auto 1fr;gap:16px;padding:20px 28px 28px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#msg{font-size:15px;flex-basis:100%}#msg:empty{display:none}
+.hold{min-height:0;position:relative}
+#c{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;cursor:pointer;box-shadow:0 18px 44px -18px rgba(40,30,55,.5)}
+#cap{position:fixed;inset:0;z-index:9;background:#fff;display:none;place-items:center;border:0;padding:0;cursor:zoom-out;width:100%;height:100%}
+#cap.on{display:grid}
+#cap img,#cap canvas{max-width:100vw;max-height:100vh;max-height:100dvh;width:auto;height:auto;display:block}
+#tip{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:3px;width:max-content;max-width:92vw;transition:opacity .4s}
+#tip.off{opacity:0}
+@media(max-width:860px){.app{grid-template-columns:1fr}.stage{order:-1;height:auto;padding:12px 12px 14px;z-index:2;background:var(--lilac);grid-template-rows:auto auto;gap:10px;box-shadow:0 8px 18px -12px rgba(40,30,55,.6)}.hold{height:40vh;height:40svh}.bar{order:2;flex-wrap:nowrap;flex-wrap:wrap}.bar .btn{padding:9px 12px;font-size:15px;flex:1 1 auto}.panel{padding:22px 16px 40px}}
+@media(max-height:520px) and (max-width:860px){.stage{position:static}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+@media print{.panel,.bar{display:none}.app,.stage{display:block;height:auto;padding:0}.hold{height:auto}#c{position:static;width:100%;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<form class="panel" id="form" onsubmit="return false" autocomplete="off">
+  <h1>แก้โปสเตอร์ขายคอนโด</h1>
+  <section><h2><label for="price" style="margin:0;font:inherit;color:inherit">ราคาขาย (บาท)</label></h2>
+    <input type="text" id="price" inputmode="numeric" value="3,290,000">
+    <div class="two"><div><label for="pstyle">แสดงราคาเป็น</label><select id="pstyle"><option value="m">3.29 ล้านบาท</option><option value="b">3,290,000 บาท</option></select></div>
+    <div><label for="was">ราคาเดิม ขีดฆ่า</label><input type="text" id="was" inputmode="numeric" placeholder="เว้นว่างได้"></div></div>
+    <label for="pnote">ข้อความใต้ราคา</label><input type="text" id="pnote" placeholder="เช่น ฟรีค่าโอน"></section>
+  <section><h2>ขนาดและการจัดวาง</h2>
+    <div class="seg" id="fmt" role="group" aria-label="ขนาด"><button type="button" data-v="a4">A4 พิมพ์</button><button type="button" data-v="sq">จัตุรัส</button><button type="button" data-v="st">สตอรี</button></div>
+    <div class="seg" id="lay" role="group" aria-label="การจัดวาง"><button type="button" data-v="grid">ข้อมูลครบ</button><button type="button" data-v="hero">รูปใหญ่</button><button type="button" data-v="wall">หลายรูป</button></div></section>
+  <section><h2>รูปในโปสเตอร์</h2>
+    <p class="hint">กดช่องรูปบนโปสเตอร์ แล้วเลือกรูปที่จะใส่</p>
+    <div class="pics" id="pics" role="group" aria-label="เลือกรูปให้ช่องที่เลือก"></div>
+    <label class="up"><input type="file" id="file" accept="image/*" multiple>เพิ่มรูปของตัวเอง</label>
+    <label for="zoom">ซูม</label><input type="range" id="zoom" min="1" max="3" step="0.02" value="1">
+    <div class="two"><div><label for="fx">เลื่อนซ้ายขวา</label><input type="range" id="fx" min="0" max="100" value="50"></div><div><label for="fy">เลื่อนขึ้นลง</label><input type="range" id="fy" min="0" max="100" value="50"></div></div></section>
+  <section><h2>ข้อความ</h2>
+    <label for="intro">บรรทัดบน</label><textarea id="intro" rows="2">ขายคอนโด Aspire อโศก-รัชดา
+เจ้าของขายเอง</textarea>
+    <label for="head">พาดหัว</label><textarea id="head" rows="3">1 ห้องนอน
+รับแดดเช้า
+ใกล้ MRT พระราม 9</textarea>
+    <label for="detail">รายละเอียดห้อง</label><textarea id="detail" rows="2">อาคาร E ชั้น 2
+ขนาด 30+ ตร.ม. ทิศตะวันออก</textarea>
+    <label for="inc">รวมในราคา บรรทัดละ 1 รายการ</label><textarea id="inc" rows="7">แอร์ 2 เครื่อง
+ตู้เย็นและไมโครเวฟ
+TV และชั้นวางทีวี
+เตียงนอนและตู้เสื้อผ้า
+โซฟา
+โต๊ะอาหารและโต๊ะทำงาน
+ชุดครัวพร้อมใช้งาน</textarea>
+    <label for="loc">ทำเล เขียนเป็น ชื่อ = ระยะ</label><textarea id="loc" rows="5">MRT พระราม 9 = ราว 1.1 กม.
+เซ็นทรัล พระราม 9 = ราว 1 กม.
+ตลาดดินแดง = ราว 300 ม.
+ที่ตั้ง = ซ.รัชดาภิเษก 3
+ผู้พัฒนา = AP สร้างเสร็จ 2563</textarea>
+    <label for="fac">ส่วนกลาง</label><textarea id="fac" rows="2">สระว่ายน้ำ ฟิตเนส ซาวน่า
+Co-working สวน รปภ. 24 ชม.</textarea></section>
+  <section><h2>ติดต่อ</h2>
+    <div class="two"><div><label for="tel">เบอร์โทร</label><input type="text" id="tel" inputmode="tel" value="084-365-0501"></div><div><label for="lineid">LINE ID</label><input type="text" id="lineid" value="kisskeng-th"></div></div>
+    <label for="offer">ข้อความท้าย</label><textarea id="offer" rows="2">ยินดีพิจารณาข้อเสนอ
+จากผู้ซื้อจริง</textarea>
+    <label for="note">หมายเหตุเรื่องรูป</label><input type="text" id="note" value="ภาพจากห้องจริง ใช้ AI ลบของใช้ส่วนตัวและปรับแสง"></section>
+  <section><h2>สี</h2><div class="sw" id="theme" role="group" aria-label="ชุดสี"></div>
+    <div class="two"><div><label for="cframe">กรอบ</label><input type="color" id="cframe" value="#17141a"></div><div><label for="cband">แถบติดต่อ</label><input type="color" id="cband" value="#565066"></div></div>
+    <div class="two"><div><label for="cprice">ตัวเลขราคา</label><input type="color" id="cprice" value="#17141a"></div><div><label for="cpaper">พื้น</label><input type="color" id="cpaper" value="#fcfbfc"></div></div></section>
+  <section><h2>ส่วนที่แสดง</h2>
+    <label class="chk"><input type="checkbox" id="s-plan" checked>แปลน 3 มิติ</label><label class="chk"><input type="checkbox" id="s-inc" checked>รายการที่รวมในราคา</label><label class="chk"><input type="checkbox" id="s-loc" checked>ทำเลและส่วนกลาง</label><label class="chk"><input type="checkbox" id="s-qr" checked>QR สำหรับ LINE</label>
+    <p style="margin-top:14px"><button type="button" class="btn txt" id="reset" style="padding-left:0">กลับเป็นค่าเริ่มต้น</button></p></section>
+</form>
+<main class="stage">
+  <div class="bar"><button type="button" class="btn main" id="save">บันทึกเป็นรูป</button><button type="button" class="btn" id="shot">เปิดเต็มจอเพื่อแคป</button><p id="msg" role="status"></p></div>
+  <div class="hold"><canvas id="c" role="img" aria-label="ตัวอย่างโปสเตอร์"></canvas></div>
+</main>
+</div>
+<button type="button" id="cap" aria-label="ปิดโหมดเต็มจอ"><span id="tip"></span></button>
+<script>/*QRLIB*/</script>
+<script>
+const DATA=/*DATA*/;
+const $=i=>document.getElementById(i),KEY='poster-v1',G=14;
+const TEXT=['price','pstyle','was','pnote','intro','head','detail','inc','loc','fac','tel','lineid','offer','note','cframe','cband','cprice','cpaper','s-plan','s-inc','s-loc','s-qr'];
+const THEMES=[['กรอบดำ','#17141a','#565066','#17141a','#fcfbfc'],['ไม้โอ๊ก','#b98a55','#3d2f22','#7a3a08','#fffdf9'],['เขียวสวน','#1f3a2e','#2f5a46','#1f3a2e','#fbfdfb'],['น้ำเงิน','#16294a','#1f3f77','#16294a','#fbfcfe'],['อิฐ','#8c3b12','#8c3b12','#8c3b12','#fffcfa'],['ขาว','#ffffff','#17141a','#a94c0a','#f3f1f6']];
+const SLOTS=[['glass',50,45],['sofa',50,75],['bed',50,60],['window',50,45],['kitchen',50,60],['toilet',50,60],['tvwide',50,50],['wardrobe',50,50],['balcony',50,50]];
+const val=e=>e.type==='checkbox'?e.checked:e.value,def={};TEXT.forEach(i=>def[i]=val($(i)));
+const fresh=()=>({fmt:'a4',lay:'grid',slots:SLOTS.map(([k,x,y])=>({k,x,y,z:1}))});
+let S=fresh(),sel=0,img={},hits=[],names=Object.keys(DATA.photos);
+const pic=(k,src)=>new Promise(r=>{const i=new Image;i.onload=()=>{img[k]=i;r()};i.onerror=r;i.src=src});
+
+/* ---------- drawing ---------- */
+const seg=self.Intl&&Intl.Segmenter?new Intl.Segmenter('th',{granularity:'word'}):null;
+const words=t=>seg?[...seg.segment(t)].map(s=>s.segment):t.split(/(?<= )/);
+const F=(w,s)=>`${w} ${s}px Anuphan,"Noto Sans Thai",sans-serif`;
+const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255)};
+const on=h=>lum(h)>.36?'#17141a':'#ffffff';
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const digits=s=>+String(s).replace(/[^\d.]/g,'')||0;
+const million=n=>(n/1e6).toFixed(3).replace(/\.?0+$/,'');
+function money(n){return $('pstyle').value==='m'&&n>=1e5?[million(n),'ล้านบาท']:[Math.round(n).toLocaleString('en-US'),'บาท']}
+function draw(cv,scale,mark){
+  const [W,H]={a4:[1240,1754],sq:[1080,1080],st:[1080,1920]}[S.fmt],x=cv.getContext('2d');
+  cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);x.setTransform(scale,0,0,scale,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  const paper=$('cpaper').value,ink=on(paper),soft=mix(ink,paper,.32),rule=mix(ink,paper,.84),frame=$('cframe').value,band=$('cband').value,tint=mix(paper,frame==='#ffffff'?'#565066':mix(frame,'#8d7fb0',.6),.17),hot=[];
+  x.fillStyle=frame;x.fillRect(0,0,W,H);
+  const v=i=>$(i).value.trim();
+  const box=(a,b,w,h,c)=>{x.fillStyle=c||paper;x.fillRect(a,b,w,h)};
+  const hit=(k,a,b,w,h)=>hot.push({k,x:a,y:b,w,h});
+  const photo=(i,a,b,w,h)=>{const s=S.slots[i],m=img[s.k];box(a,b,w,h,tint);if(m){const r=Math.max(w/m.width,h/m.height)*s.z,sw=w/r,sh=h/r;x.drawImage(m,(m.width-sw)*s.x/100,(m.height-sh)*s.y/100,sw,sh,a,b,w,h)}
+    if(mark&&i===sel){x.strokeStyle='#e0660f';x.lineWidth=6;x.strokeRect(a+3,b+3,w-6,h-6)}hit(i,a,b,w,h)};
+  /* a stack is a column of items that shrinks together until it fits its box */
+  const wrap=(t,w)=>t.split('\n').flatMap(l=>{let o=[],c='';for(const s of words(l)){if(c&&x.measureText(c+s).width>w){o.push(c.trimEnd());c=s.trimStart()}else c+=s}return[...o,c]});
+  function lay(items,w,k){let y=0;const out=[];for(const it of items){let z=(it.s||22)*k,h=0,L;const lh=it.lh||1.4;if(it.gap)y+=it.gap*k;
+      if(it.t==='price'){const[n,u]=money(digits(it.n));x.font=F(300,z);let a=x.measureText(n).width;x.font=F(500,z*.3);const uw=x.measureText(u).width+z*.13;if(a+uw>w){z*=w/(a+uw);a*=w/(a+uw)}h=z*.98;L=[n,u,z]}
+      else if(it.t==='rows'){L=it.rows;h=L.length*z*1.72}
+      else if(it.t==='pairs'){L=it.rows;h=L.length*z*1.5}
+      else{x.font=F(it.w||400,z);L=wrap(it.v,w);if(it.nw){const m=Math.max(...it.v.split('\n').map(l=>x.measureText(l).width));if(m>w)z*=w/m;L=it.v.split('\n')}h=L.length*z*lh}
+      out.push({it,y,h,z,L,lh});y+=h}return{out,h:y}}
+  function stack(a,b,w,h,items,o={}){items=items.filter(i=>i.t?(i.t==='price'?digits(i.n):i.rows.length):i.v);if(!items.length)return;let k=1,r=lay(items,w,k);if(o.grow)while(k<o.grow&&r.h<h*.97)r=lay(items,w,k*=1.03);while(r.h>h&&k>.35)r=lay(items,w,k*=.97);
+    let y0=b+(o.top?0:o.end?h-r.h:(h-r.h)/2);const col=o.c||ink,al=o.al||'left',X=al==='right'?a+w:al==='center'?a+w/2:a;
+    for(const q of r.out){const{it,z,L}=q,y=y0+q.y;x.textAlign=al;x.fillStyle=it.c||col;
+      if(it.t==='price'){x.font=F(300,L[2]);const n=x.measureText(L[0]).width;x.font=F(500,L[2]*.3);const u=x.measureText(L[1]).width+L[2]*.13;const s=al==='right'?a+w-n-u:al==='center'?a+(w-n-u)/2:a;x.textAlign='left';x.font=F(300,L[2]);x.fillText(L[0],s,y+L[2]*.82);x.font=F(500,L[2]*.3);x.fillText(L[1],s+n+L[2]*.13,y+L[2]*.82)}
+      else if(it.t==='rows')L.forEach((l,i)=>{const t=y+i*z*1.72;x.fillStyle=o.rule||rule;x.fillRect(a,t,w,1.2);x.fillStyle=it.c||col;x.font=F(400,z);x.fillText(l,a,t+z*1.19,w)});
+      else if(it.t==='pairs'){x.font=F(400,z);const m=Math.min(Math.max(...L.map(l=>l[1]?x.measureText(l[0]).width:0))+z*.8,w*.62);L.forEach((l,i)=>{const t=y+i*z*1.5+z*1.08;x.font=F(400,z);x.fillStyle=l[1]?soft:col;x.fillText(l[0],a,t,l[1]?m-z*.4:w);if(l[1]){x.fillStyle=col;x.font=F(600,z);x.fillText(l[1],a+m,t,w-m)}})}
+      else{x.font=F(it.w||400,z);L.forEach((l,i)=>{const t=y+(i+.5)*z*q.lh+z*.35;x.fillText(l,X,t);if(it.strike){const m=x.measureText(l).width;x.fillRect(al==='right'?X-m:al==='center'?X-m/2:X,t-z*.3,m,Math.max(1.5,z*.06))}})}
+      hit(it.k,a,y,w,q.h)}}
+  const was=digits(v('was')),P=(s,g=0)=>[{k:'was',gap:g,v:was?'จาก '+money(was).join(' '):'',s:s*.24,strike:1,c:soft,lh:1.3},{k:'price',t:'price',n:v('price'),s,gap:was?0:g,c:$('cprice').value},{k:'pnote',v:v('pnote'),s:s*.22,w:600,lh:1.3,gap:s*.04}];
+  const lines=i=>v(i).split('\n').map(s=>s.trim()).filter(Boolean),pairs=lines('loc').map(l=>l.split('=').map(s=>s.trim()));
+  const T=(k,s,o={})=>({k,v:v(k),s,...o}),L1=(k,s,o)=>({...T(k,s,o),v:v(k).split('\n').join(' ')});
+  const qr=(a,b,s)=>{box(a,b,s,s,'#ffffff');try{const q=qrcode(0,'M');q.addData('https://line.me/ti/p/~'+v('lineid'));q.make();const n=q.getModuleCount(),u=s/(n+8);x.fillStyle='#000';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(a+(c+4)*u-.2,b+(r+4)*u-.2,u+.4,u+.4)}catch(e){}hit('lineid',a,b,s,s)};
+  const showQR=$('s-qr').checked&&v('lineid');
+  const note=(a,b,w,h)=>{const t=v('note');if(!t)return;x.font=F(400,16);const m=Math.min(x.measureText(t).width,w-24);x.globalAlpha=.86;box(a,b+h-32,m+24,32);x.globalAlpha=1;x.fillStyle=ink;x.textAlign='left';x.fillText(t,a+12,b+h-10.5,w-24);hit('note',a,b+h-32,m+24,32)};
+  const contact=(b,h)=>{let w=W-2*G;if(showQR){w-=h+G;qr(G+w+G,b,h)}box(G,b,w,h,band);const c=on(band),p=Math.min(46,h*.2),r=Math.min(w*.36,390),o={c,rule:c};stack(G+p,b+h*.1,w-r-2.6*p,h*.8,[{k:'tel',v:'นัดชมห้องกับเจ้าของ',s:h*.115,w:600,lh:1.3},T('tel',h*.4,{w:300,lh:1.12,nw:1})],o);stack(G+w-p-r,b+h*.1,r,h*.8,[{k:'lineid',v:v('lineid')&&'LINE '+v('lineid'),s:h*.15,w:600,lh:1.3,nw:1},T('offer',h*.106,{lh:1.4,gap:4})],{...o,al:'right'})};
+  /* plan / included / location share one row and widen when a neighbour is hidden */
+  const info=(b,h)=>{const on3=[['plan',1.35],['inc',.8],['loc',1.05]].filter(([k])=>$('s-'+k).checked),sum=on3.reduce((s,q)=>s+q[1],0);let a=G;const all=W-2*G-G*(on3.length-1);for(const[k,q]of on3){const w=all*q/sum,p=30;
+      if(k==='plan'){box(a,b,w,h,tint);const m=img['#plan'];if(m){const r=Math.min((w-24)/m.width,(h-58)/m.height);x.drawImage(m,a+(w-m.width*r)/2,b+12+(h-58-m.height*r)/2,m.width*r,m.height*r)}stack(a+24,b+h-42,w-48,28,[{k:'s-plan',v:'แปลนจำลองจากภาพถ่าย ระยะเป็นค่าประมาณ',s:16,nw:1}],{c:mix(ink,tint,.3)})}
+      if(k==='inc'){box(a,b,w,h);stack(a+p,b+20,w-2*p,h-40,[{k:'inc',v:'รวมในราคา',s:28,w:600},{k:'inc',t:'rows',rows:lines('inc'),s:20,gap:6}],{top:1,grow:1.3})}
+      if(k==='loc'){box(a,b,w,h);stack(a+p,b+20,w-2*p,h-40,[{k:'loc',v:pairs.length?'ทำเลและโครงการ':'',s:28,w:600},{k:'loc',t:'pairs',rows:pairs,s:19,gap:6},{k:'fac',v:v('fac')&&'ส่วนกลาง',s:24,w:600,gap:14},T('fac',20)],{top:1,grow:1.22})}
+      a+=w+G}};
+  const row=(ids,b,h,w=[])=>{const s=ids.reduce((t,_,i)=>t+(w[i]||1),0),all=W-2*G-G*(ids.length-1);let a=G;ids.forEach((i,j)=>{const q=all*(w[j]||1)/s;photo(i,a,b,q,h);a+=q+G})};
+  const full=W-2*G,any=['s-plan','s-inc','s-loc'].some(i=>$(i).checked);
+  if(S.fmt==='a4'){const ch=226,cb=H-G-ch;
+    if(S.lay==='grid'){const ih=any?428:0,th=any?340:470,hh=cb-G-(ih?ih+G:0)-th-G-G,hw=Math.min(690,full*.57);photo(0,G,G,hw,hh);note(G,G,hw,hh);const a=2*G+hw,w=full-G-hw;box(a,G,w,hh);stack(a+40,G+34,w-72,hh-68,[T('intro',26,{w:600,lh:1.42}),T('head',49,{w:600,lh:1.2,gap:20,nw:1}),...P(132,24),T('detail',22,{lh:1.5,gap:20})]);row([1,2,3,4,5],2*G+hh,th,[1.09,1.08,1.1,1.1,.8]);if(ih)info(3*G+hh+th,ih)}
+    if(S.lay==='hero'){const ih=any?420:0,ph=286,hh=cb-G-(ih?ih+G:0)-ph-G-G;photo(0,G,G,full,hh);note(G,G,full,hh);const y=2*G+hh;box(G,y,full,ph);const lw=full*.56;stack(G+44,y+24,lw-60,ph-48,[L1('intro',24,{w:600}),T('head',50,{w:600,lh:1.18,gap:6,nw:1}),L1('detail',22,{gap:8})]);stack(G+lw,y+24,full-lw-44,ph-48,P(132),{al:'right'});if(ih)info(y+ph+G,ih)}
+    if(S.lay==='wall'){const ph=330,rem=cb-G-ph-G-G,r1=(rem-2*G)*.42,r2=(rem-2*G-r1)/2;box(G,G,full,ph);const lw=full*.56;stack(G+44,G+24,lw-60,ph-48,[L1('intro',25,{w:600}),T('head',56,{w:600,lh:1.18,gap:6,nw:1}),L1('detail',22,{gap:8})]);stack(G+lw,G+24,full-lw-44,ph-48,P(140),{al:'right'});let y=2*G+ph;row([0,1],y,r1,[1,1]);note(G,y,full/2,r1);y+=r1+G;row([2,3,4],y,r2);y+=r2+G;row([5,6,7],y,r2,[.8,1.3,.9])}
+    contact(cb,ch)}
+  else if(S.fmt==='sq'){
+    const bottom=(b,h)=>{const q=showQR?Math.min(h*.46,160):0,pw=full*.4;box(G,b,full,h);stack(G+44,b+22,full-pw-70,h-44,[L1('intro',26,{w:600,lh:1.35}),T('head',56,{w:600,lh:1.18,gap:4,nw:1}),L1('detail',22,{gap:4}),{k:'tel',v:[v('tel'),v('lineid')&&'LINE '+v('lineid')].filter(Boolean).join('   '),s:29,w:600,gap:8,nw:1}]);stack(G+full-pw,b+22,pw-40,h-44-(q?q+6:0),P(136),{al:'right'});if(q)qr(G+full-q-24,b+h-q-16,q)};
+    if(S.lay==='grid'){const hh=700,bw=690;photo(0,G,G,bw,hh);note(G,G,bw,hh);const a=2*G+bw,w=full-bw-G,h2=(hh-G)/2;photo(1,a,G,w,h2);photo(4,a,2*G+h2,w,h2);bottom(2*G+hh,H-3*G-hh)}
+    if(S.lay==='hero'){const hh=770;photo(0,G,G,full,hh);note(G,G,full,hh);bottom(2*G+hh,H-3*G-hh)}
+    if(S.lay==='wall'){const h2=350;row([0,1,2],G,h2);note(G,G,full/3,h2);row([3,4,5],2*G+h2,h2);bottom(3*G+2*h2,H-4*G-2*h2)}}
+  else{const ch=250,cb=H-G-ch,text=(b,h)=>{box(G,b,full,h);const m=$('s-plan').checked&&img['#plan'],pw=m?430:0;if(m){const r=Math.min(pw/m.width,(h-40)/m.height);x.drawImage(m,G+full-24-m.width*r,b+(h-m.height*r)/2,m.width*r,m.height*r);hit('s-plan',G+full-24-pw,b,pw,h)}stack(G+50,b+30,full-(m?pw+90:112),h-60,[L1('intro',34,{w:600}),T('head',84,{w:600,lh:1.16,gap:6,nw:1}),...P(210,18),L1('detail',32,{gap:12})])};
+    if(S.lay==='grid'){const hh=770,t=290;photo(0,G,G,full,hh);note(G,G,full,hh);row([1,2,4],2*G+hh,t);text(3*G+hh+t,cb-4*G-hh-t)}
+    if(S.lay==='hero'){const hh=1080;photo(0,G,G,full,hh);note(G,G,full,hh);text(2*G+hh,cb-3*G-hh)}
+    if(S.lay==='wall'){const t=350;row([0,1],G,t);note(G,G,full/2,t);row([2,3],2*G+t,t);row([4,5,7],3*G+2*t,t*.9);const y=4*G+2.9*t;text(y,cb-G-y)}
+    contact(cb,ch)}
+  return{hot,W,H}}
+
+/* ---------- editor ---------- */
+let raf;const paint=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=draw($('c'),Math.min(2,(devicePixelRatio||1)*.95),true);hits=r;$('c').style.aspectRatio=r.W+'/'+r.H;$('c').style.height=innerWidth>860||r.H>=r.W?'100%':'';keep()})};
+const keep=()=>{try{const t={};TEXT.forEach(i=>t[i]=val($(i)));localStorage.setItem(KEY,JSON.stringify({t,S:{...S,slots:S.slots.map(s=>s.k in DATA.photos?s:{...s,k:'glass'})}}))}catch(e){}};
+const press=()=>{for(const g of['fmt','lay'])$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[g]));const s=S.slots[sel];$('pics').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===s.k));$('zoom').value=s.z;$('fx').value=s.x;$('fy').value=s.y;
+  const now=['cframe','cband','cprice','cpaper'].map(i=>$(i).value).join();$('theme').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',THEMES[i].slice(1).join()===now));
+  const p=digits($('price').value);$('pstyle').options[0].textContent=million(p)+' ล้านบาท';$('pstyle').options[1].textContent=p.toLocaleString('en-US')+' บาท'};
+const all=()=>{press();paint()};
+const thumbs=()=>{$('pics').replaceChildren(...names.map(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-label',(DATA.photos[k]||{}).n||'รูปที่เพิ่มเอง');b.title=b.getAttribute('aria-label');b.style.backgroundImage=`url("${img[k].src}")`;return b}))};
+for(const g of['fmt','lay'])$(g).onclick=e=>{const b=e.target.closest('[data-v]');if(b){S[g]=b.dataset.v;all()}};
+$('theme').append(...THEMES.map(t=>{const b=document.createElement('button');b.type='button';b.title=t[0];b.setAttribute('aria-label',t[0]);b.style.background=`linear-gradient(90deg,${t[1]} 0 50%,${t[2]} 50% 78%,${t[4]} 78%)`;b.onclick=()=>{['cframe','cband','cprice','cpaper'].forEach((i,j)=>$(i).value=t[j+1]);all()};return b}));
+$('pics').onclick=e=>{const b=e.target.closest('[data-k]');if(b){Object.assign(S.slots[sel],{k:b.dataset.k,x:50,y:50,z:1});all()}};
+$('zoom').oninput=e=>{S.slots[sel].z=+e.target.value;paint()};$('fx').oninput=e=>{S.slots[sel].x=+e.target.value;paint()};$('fy').oninput=e=>{S.slots[sel].y=+e.target.value;paint()};
+$('form').addEventListener('input',e=>{const t=e.target;if((t.id==='price'||t.id==='was')&&t.value){const at=t.value.length-t.selectionStart,n=t.value.replace(/\D/g,'').slice(0,10);t.value=n?(+n).toLocaleString('en-US'):'';try{const p=Math.max(0,t.value.length-at);t.setSelectionRange(p,p)}catch(_){}}if(TEXT.includes(t.id))all()});
+$('c').onclick=e=>{const r=$('c').getBoundingClientRect(),X=(e.clientX-r.left)/r.width*hits.W,Y=(e.clientY-r.top)/r.height*hits.H,h=hits.hot.filter(q=>X>=q.x&&X<=q.x+q.w&&Y>=q.y&&Y<=q.y+q.h).pop();if(!h)return;
+  if(typeof h.k==='number'){sel=h.k;all();$('pics').scrollIntoView({block:'center',behavior:'smooth'})}else{const f=$(h.k);f.focus({preventScroll:true});f.scrollIntoView({block:'center',behavior:'smooth'})}};
+let ups=0;$('file').onchange=async e=>{for(const f of e.target.files){const u=URL.createObjectURL(f);await pic('#t',u);const i=img['#t'];delete img['#t'];if(!i)continue;const r=Math.min(1,2000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*r;c.height=i.height*r;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);const k='up'+ ++ups;await pic(k,c.toDataURL('image/jpeg',.92));names.push(k);Object.assign(S.slots[sel],{k,x:50,y:50,z:1})}e.target.value='';thumbs();all()};
+$('reset').onclick=()=>{TEXT.forEach(i=>{const e=$(i);e.type==='checkbox'?e.checked=def[i]:e.value=def[i]});S=fresh();sel=0;all()};
+const out=()=>{const c=document.createElement('canvas');draw(c,2,false);return c};
+const blob=c=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error('no image')),'image/png'));
+const say=t=>{$('msg').textContent=t};
+let url;async function full(tip){const c=out();c.setAttribute('aria-hidden','true');$('cap').querySelectorAll('img,canvas').forEach(e=>e.remove());let el=c;try{const b=await blob(c);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);const i=new Image;i.alt='โปสเตอร์';await new Promise((r,j)=>{i.onload=r;i.onerror=j;i.src=url});el=i}catch(e){}
+  $('cap').prepend(el);$('cap').classList.add('on');$('tip').textContent=tip;$('tip').classList.remove('off');setTimeout(()=>$('tip').classList.add('off'),2600);$('cap').focus()}
+const shut=()=>{$('cap').classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('shot').focus()};
+$('cap').onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape')shut0()});const shut0=()=>$('cap').classList.contains('on')&&shut();
+$('shot').onclick=async()=>{try{await document.documentElement.requestFullscreen()}catch(e){}full('แคปหน้าจอได้เลย ข้อความนี้จะหายไปเอง กดที่รูปเพื่อปิด')};
+const hosted=()=>!!self.claude;
+$('save').onclick=async()=>{const name=`poster-${S.fmt}-${million(digits($('price').value))}M.png`;say('กำลังสร้างรูป');try{const b=await blob(out());
+  if(hosted()){const d=await Promise.race([self.claude.use('downloads'),new Promise(r=>setTimeout(r,4000,null))]);if(d){await d.save({filename:name,data:b});say('ส่งไฟล์ '+name+' ให้แล้ว');return}say('');return full('กดค้างหรือคลิกขวาที่รูปเพื่อบันทึก')}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);say('บันทึก '+name+' แล้ว')}catch(e){say('บันทึกไม่สำเร็จ กดปุ่ม เปิดเต็มจอเพื่อแคป แทนได้')}};
+addEventListener('resize',paint);
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o){TEXT.forEach(i=>{if(i in o.t){const e=$(i);e.type==='checkbox'?e.checked=o.t[i]:e.value=o.t[i]}});if(o.S&&o.S.slots.length===SLOTS.length)S=o.S}}catch(e){}
+Promise.all([...names.map(k=>pic(k,DATA.photos[k].src)),pic('#plan',DATA.plan),...[300,400,500,600].map(w=>document.fonts.load(w+' 40px Anuphan','กขA1').catch(()=>{}))]).then(()=>{names=names.filter(k=>img[k]);thumbs();all();document.body.dataset.ready=1});
+</script>
+<!--HOT-->
+</body>
+</html>
