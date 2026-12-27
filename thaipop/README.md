@@ -30,6 +30,6 @@ The children move only as whole cards. Their faces, bodies and clothes are the p
 - `Renderer.java`: GL thread and EGL. `Textures.java`: background decoding. `Car.java`: sensors and GPS.
   `Motion.java`: moving, parked or unknown. `Gestures.java`: tap, double-tap, slide.
 - `art/scenes.py`: draws the scenes as SVG and renders them with Chromium. `art/children.py`: cuts out the two figures.
-- `build.sh`: builds and signs `dist/ThaiPopUp_v1.0.apk`.
+- `build.sh`: builds and signs `dist/ThaiPopUp_v1.1.apk`.
 
 The textures, thumbnail and icon are git-ignored because they show the photo: this repository is public.

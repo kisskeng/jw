@@ -18,6 +18,6 @@ Drawing runs at up to 30 frames a second and stops completely while the wallpape
 - `android/src/.../Scene.java`, `Shaders.java`: the picture. Only GLES20 calls, so it can also run on a desktop.
 - `Renderer.java`: GL thread, EGL, retry after driver errors. `Gestures.java`: tap, double-tap, slide.
 - `art/globe.py`, `art/backgrounds.py`: make the textures in `android/assets/` from the photo and the forest pictures.
-- `build.sh`: builds and signs `dist/ChristmasSnowGlobe_v1.0.apk`.
+- `build.sh`: builds and signs `dist/ChristmasSnowGlobe_v1.1.apk`.
 
 The textures, thumbnail and icon show the photo, so they are git-ignored: this repository is public.

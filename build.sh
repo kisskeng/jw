@@ -1,12 +1,12 @@
 #!/bin/sh
-# Builds dist/FamilyChristmasWallpaper_v1.0.apk. Needs a JDK and the Android SDK
+# Builds dist/FamilyChristmasWallpaper_v1.1.apk. Needs a JDK and the Android SDK
 # (build-tools 35.0.0, platform android-34).
 #   ANDROID_HOME=/path/to/sdk KEYSTORE=/path/to/key.jks KEYSTORE_PASS=... ./build.sh
 set -eu
 cd "$(dirname "$0")"
 BT="$ANDROID_HOME/build-tools/35.0.0"; JAR="$ANDROID_HOME/platforms/android-34/android.jar"
 OUT="$(mktemp -d)"; trap 'rm -rf "$OUT"' EXIT; mkdir -p "$OUT/classes" dist
-APK=dist/FamilyChristmasWallpaper_v1.0.apk
+APK=dist/FamilyChristmasWallpaper_v1.1.apk
 "$BT/aapt2" compile --dir android/res -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/base.apk" -I "$JAR" --manifest android/AndroidManifest.xml \
     -A android/assets --java "$OUT/gen" -0 mp4 "$OUT/res.zip"
