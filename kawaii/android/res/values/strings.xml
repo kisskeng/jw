@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plush Trip</string>
+    <string name="description">Five plush friends drive a pink car through five sweet places. The light follows the clock. Tap a friend, double-tap to drive on.</string>
+    <string name="set">Set as wallpaper</string>
+    <string name="next">Drive on</string>
+    <string name="speed_off">Car speed: off</string>
+    <string name="speed_on">Car speed: on</string>
+    <string name="speed_denied">Location was not allowed, so the wallpaper cannot see the speed. Everything else works.</string>
+    <string name="status_on">✓ This is your wallpaper now.</string>
+    <string name="status_off">Not set yet. Tap “Set as wallpaper”.</string>
+    <string name="hint">Tap a friend: hop  •  Tap the sky: heart fireworks  •  Tap the car: horn  •  Slide: ribbon of stars  •  Double-tap: drive on</string>
+    <string name="no_picker">This system has no live wallpaper screen. Open the car\'s wallpaper settings and look under live wallpapers.</string>
+</resources>

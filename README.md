@@ -32,3 +32,6 @@ versions, otherwise the old app must be uninstalled first.
 
 ## Fifth wallpaper
 `journey/` holds a family snow trip through five painted places. See its README.
+
+## Sixth wallpaper
+`kawaii/` holds a trip of five plush friends through five sweet places. See its README.

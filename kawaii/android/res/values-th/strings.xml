@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ทริปเพื่อนนุ่มนิ่ม</string>
+    <string name="description">เพื่อนตุ๊กตานุ่มนิ่ม 5 ตัวขับรถสีชมพูเที่ยวดินแดนขนมหวาน 5 แห่ง แสงเปลี่ยนตามเวลาจริง แตะเพื่อนให้กระโดด แตะสองครั้งเพื่อออกเดินทาง</string>
+    <string name="set">ตั้งเป็นวอลเปเปอร์</string>
+    <string name="next">ออกเดินทาง</string>
+    <string name="speed_off">ความเร็วรถ: ปิด</string>
+    <string name="speed_on">ความเร็วรถ: เปิด</string>
+    <string name="speed_denied">ไม่ได้อนุญาตตำแหน่ง วอลเปเปอร์จึงไม่รู้ความเร็วรถ ส่วนอื่นใช้ได้ตามปกติ</string>
+    <string name="status_on">✓ ใช้เป็นวอลเปเปอร์อยู่ตอนนี้</string>
+    <string name="status_off">ยังไม่ได้ตั้ง แตะ “ตั้งเป็นวอลเปเปอร์”</string>
+    <string name="hint">แตะเพื่อน: กระโดดยิ้ม  •  แตะฟ้า: พลุหัวใจ  •  แตะรถ: บีบแตร  •  เลื่อนนิ้ว: ริบบิ้นดาว  •  แตะสองครั้ง: ออกเดินทาง</string>
+    <string name="no_picker">เครื่องนี้ไม่มีหน้าตั้งวอลเปเปอร์เคลื่อนไหว กรุณาเปิดการตั้งค่าวอลเปเปอร์ของรถ แล้วดูที่วอลเปเปอร์เคลื่อนไหว</string>
+</resources>
