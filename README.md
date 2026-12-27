@@ -29,3 +29,6 @@ versions, otherwise the old app must be uninstalled first.
 
 ## Fourth wallpaper
 `arena/` holds a 3D block arena with cartoon bots and a crystal blaster. See its README.
+
+## Fifth wallpaper
+`journey/` holds a family snow trip through five painted places. See its README.
