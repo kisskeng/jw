@@ -1,2 +1,26 @@
+# This repository is public. Never commit the family photo or anything made from it.
+/dist/
+/android/assets/
+/android/res/drawable-nodpi/
+*.apk
+*.mp4
+*.jks
+*.keystore
+*.jpg
+*.png
+__pycache__/
+/snowglobe/android/assets/
+/snowglobe/android/res/drawable-nodpi/
+*.webp
+/thaipop/android/assets/
+/thaipop/android/res/drawable-nodpi/
+/arena/android/assets/
+/arena/android/res/drawable-nodpi/
+/journey/android/assets/
+/journey/android/res/drawable-nodpi/
+/journey/art/private/
+/kawaii/android/assets/
+/kawaii/android/res/drawable-nodpi/
+/kawaii/art/private/
 /malaysia/android/assets/
 /malaysia/android/res/drawable-nodpi/
