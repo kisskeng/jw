@@ -35,3 +35,6 @@ versions, otherwise the old app must be uninstalled first.
 
 ## Sixth wallpaper
 `kawaii/` holds a trip of five plush friends through five sweet places. See its README.
+
+## Seventh wallpaper
+`malaysia/` holds a cartoon family road trip from Songkhla to Kuala Lumpur. See its README.
